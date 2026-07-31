@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+:root {
+  --background: #ffffff;
+  --surface-secondary: #f2f3ff;
+  --foreground: #171717;
+  --surface-light-blue: #b6bdfc;
+  --surface-light-orange: #fcc1b6;
+  --user-icon: #ffe8d9;
+}
+
+/* 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+*/
+
+@theme {
+  --color-background: #ffffff;
+}
+
+body {
+  background: var(--surface-secondary);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.login-bg {
+  background: url('/images/login.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.signup-bg {
+  background: url('/images/signup.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-user-icon {
+  background: var(--user-icon);
+}
