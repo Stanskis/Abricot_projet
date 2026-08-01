@@ -7,13 +7,13 @@ export function middleware(request: NextRequest) {
   const authRoutes = ['/auth/login', '/auth/signup'];
   const isAuthRoute = authRoutes.includes(pathname);
 
-  // if (token && isAuthRoute) {
-  //   return NextResponse.redirect(new URL('/dashboard', request.url));
-  // }
+  if (token && isAuthRoute) {
+    return NextResponse.redirect(new URL('/dashboard', request.url));
+  }
 
-  // if (!token && !isAuthRoute) {
-  //   return NextResponse.redirect(new URL('/auth/login', request.url));
-  // }
+  if (!token && !isAuthRoute) {
+    return NextResponse.redirect(new URL('/auth/login', request.url));
+  }
 
   return NextResponse.next();
 }

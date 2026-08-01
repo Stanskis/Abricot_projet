@@ -51,7 +51,7 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-16">
         <div className="flex justify-between h-16 sm:h-20 items-center relative">
           {/* Left Side: Logo */}
-          <div className="flex items-center space-x-1 transition-transform hover:scale-105 cursor-pointer">
+          <div className="flex items-center space-x-1">
             <Image
               src="/svg/Logo.svg"
               alt="Logo-Abricot"
