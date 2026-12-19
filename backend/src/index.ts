@@ -35,6 +35,16 @@ const PORT = process.env.PORT || 8000;
 app.use(helmet());
 app.use(cookieParser());
 
+// CORS explicite (страховка — ставим заголовки напрямую)
+app.use((req, res, next) => {
+  res.header('Access-Control-Allow-Origin', 'https://frontend.abricot-st.workers.dev');
+  res.header('Access-Control-Allow-Credentials', 'true');
+  res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.header('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 // Middleware CORS
 app.use(
   cors({
