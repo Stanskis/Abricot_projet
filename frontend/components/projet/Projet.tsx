@@ -99,7 +99,7 @@ export default function Projet() {
                     <EditProjectModal
                       project={project}
                       onClose={() => setShowEdit(false)}
-                      onUpdated={(updated) => setProject(updated)}
+                      onUpdated={() => reloadProject()}
                     />
                   )}
                 </div>

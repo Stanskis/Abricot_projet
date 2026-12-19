@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { projectsApi, usersApi } from '@/lib/api';
 import { ProjectWithDetails, ProjectMember, UserRef } from '@/types/types';
 import { getInitials } from '@/utils/utils';
@@ -15,6 +16,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
   const [description, setDescription] = useState(project.description ?? '');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const router = useRouter();
 
   // Contributors
   const [members, setMembers] = useState<ProjectMember[]>(project.members);
@@ -81,6 +83,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
         description: description.trim(),
       });
       onUpdated(res.project ?? res);
+      router.refresh();
       onClose();
     } catch (err: any) {
       setError(err.message || 'Erreur lors de la mise à jour');

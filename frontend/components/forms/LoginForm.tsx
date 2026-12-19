@@ -35,6 +35,8 @@ export default function LoginForm() {
       }
     } catch (err: any) {
       setError(err.message || 'Erreur lors de la connexion');
+    } finally {
+      setLoading(false);
     }
   };
 
