@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   register,
   login,
+  logout,
   getProfile,
   updateProfile,
   updatePassword,
@@ -51,5 +52,12 @@ router.put("/profile", authenticateToken, updateProfile);
  * @body    { currentPassword: string, newPassword: string }
  */
 router.put("/password", authenticateToken, updatePassword);
+
+/**
+ * @route   POST /auth/logout
+ * @desc    Déconnexion de l'utilisateur (suppression du cookie JWT)
+ * @access  Public
+ */
+router.post("/logout", logout);
 
 export default router;

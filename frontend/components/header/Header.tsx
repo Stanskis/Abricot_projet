@@ -41,6 +41,17 @@ export default function Header() {
     loadData();
   }, []);
 
+  const handleLogout = async () => {
+    try {
+      await authApi.logout();
+      router.push('/auth/login');
+    } catch (err: unknown) {
+      console.error('Logout error:', err);
+      // Même en cas d'erreur, on redirige pour ne pas bloquer l'utilisateur
+      router.push('/auth/login');
+    }
+  };
+
   // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -90,12 +101,12 @@ export default function Header() {
 
           {/* Right Side: Profile + mobile menu button */}
           <div className="flex items-center gap-2 sm:gap-4">
-            {/* <button
+            <button
               onClick={handleLogout}
-              className="hidden sm:block text-sm font-medium text-gray-500 hover:text-red-600 transition-colors"
+              className="hidden sm:block text-sm font-medium text-gray-500 hover:text-red-600 transition-colors cursor-pointer"
             >
               Se déconnecter
-            </button> */}
+            </button>
 
             {/* Profile Placeholder (AD) - desktop only */}
             <Link

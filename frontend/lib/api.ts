@@ -34,6 +34,7 @@ export const authApi = {
     fetchWithAuth('/auth/register', { method: 'POST', body: JSON.stringify(data) }),
   login: (data: FormFields) =>
     fetchWithAuth('/auth/login', { method: 'POST', body: JSON.stringify(data) }),
+  logout: () => fetchWithAuth('/auth/logout', { method: 'POST' }),
   getProfile: () => fetchWithAuth('/auth/profile', { method: 'GET' }),
   updateProfile: (data: { name?: string; email?: string }) =>
     fetchWithAuth('/auth/profile', { method: 'PUT', body: JSON.stringify(data) }),

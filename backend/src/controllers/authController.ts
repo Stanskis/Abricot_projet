@@ -438,3 +438,23 @@ export const updatePassword = async (req: Request, res: Response): Promise<void>
     sendServerError(res, 'Erreur lors de la mise à jour du mot de passe');
   }
 };
+
+/**
+ * @route   POST /auth/logout
+ * @desc    Déconnexion de l'utilisateur (suppression du cookie JWT)
+ * @access  Public
+ */
+export const logout = async (req: Request, res: Response) => {
+  try {
+    res.clearCookie('token', {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    });
+
+    sendSuccess(res, 'Déconnexion réussie');
+  } catch (error) {
+    console.error('Erreur lors de la déconnexion:', error);
+    sendServerError(res, 'Erreur lors de la déconnexion');
+  }
+};
