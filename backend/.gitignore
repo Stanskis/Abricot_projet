@@ -9,3 +9,10 @@ node_modules
 *.sqlite
 *.sqlite3
 dev.db
+
+# Python (миграция SQLite -> Neon)
+.venv-migrate/
+__pycache__/
+*.pyc
+migrate_sqlite_to_neon.py
+fix_neon_data.py
