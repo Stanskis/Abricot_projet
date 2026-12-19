@@ -132,10 +132,16 @@ export const register = async (req: Request, res: Response): Promise<void> => {
     // Générer le token JWT
     const token = generateToken(newUser.id, newUser.email);
 
+    const isProd = process.env.NODE_ENV === 'production';
     res.cookie('token', token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      secure: isProd,
+      // В проде фронт на *.workers.dev, бэк на *.onrender.com — это РАЗНЫЕ сайты,
+      // поэтому SameSite должен быть 'none' (браузер иначе не пришлёт cookie
+      // в cross-site fetch). 'none' требует Secure, поэтому secure: isProd.
+      // Локально (localhost:3000 -> localhost:8000) это один сайт,
+      // и там SameSite=None без Secure браузер отклонил бы cookie — поэтому 'lax'.
+      sameSite: isProd ? 'none' : 'lax',
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 jours
     });
 
@@ -238,7 +244,7 @@ export const login = async (req: Request, res: Response): Promise<void> => {
     res.cookie('token', token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'strict',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', // см. register
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 

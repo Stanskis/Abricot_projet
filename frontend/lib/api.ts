@@ -14,6 +14,12 @@ async function fetchWithAuth(endpoint: string, options: RequestInit = {}) {
     credentials: 'include',
   });
 
+  if (response.status === 401 && !endpoint.startsWith('/auth/')) {
+    if (typeof window !== 'undefined') {
+      window.location.href = '/auth/login';
+    }
+  }
+
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.message);
