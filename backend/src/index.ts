@@ -32,7 +32,7 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 
 // Middleware de sécurité
-app.use(helmet());
+// app.use(helmet());
 app.use(cookieParser());
 
 // CORS explicite (страховка — ставим заголовки напрямую)
