@@ -9,6 +9,7 @@ Les utilisateurs créent des projets, invitent des contributeurs, organisent leu
 - [Fonctionnalités](#fonctionnalités)
 - [Stack technique](#stack-technique)
 - [Architecture](#architecture)
+- [Déploiement](#déploiement)
 - [Démarrage rapide](#démarrage-rapide)
 - [Variables d'environnement](#variables-denvironnement)
 - [Génération de tâches par IA (RAG)](#génération-de-tâches-par-ia-rag)
@@ -23,6 +24,7 @@ Les utilisateurs créent des projets, invitent des contributeurs, organisent leu
 
 **Authentification et profil**
 - Inscription et connexion par e-mail et mot de passe.
+- Déconnexion (suppression du cookie JWT).
 - Modification du nom, de l'adresse e-mail et du mot de passe.
 
 **Projets**
@@ -54,8 +56,8 @@ Les utilisateurs créent des projets, invitent des contributeurs, organisent leu
 | --- | --- |
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4, React Hook Form |
 | Backend | Node.js, Express, TypeScript |
-| Base de données | SQLite, Prisma ORM |
-| Authentification | JWT (cookies), bcrypt |
+| Base de données | PostgreSQL (Neon), Prisma ORM |
+| Authentification | JWT (cookies HttpOnly, SameSite=None), bcrypt |
 | LLM | Mistral (`mistral-small-latest`) via le Vercel AI SDK |
 | RAG | LlamaIndex.TS (`VectorStoreIndex`) + embeddings Mistral |
 | Validation | Zod |
@@ -66,7 +68,7 @@ Les utilisateurs créent des projets, invitent des contributeurs, organisent leu
 ```
 .
 ├── backend/              # API REST Express + Prisma
-│   ├── prisma/           # schéma de la base (SQLite)
+│   ├── prisma/           # schéma de la base (PostgreSQL)
 │   ├── scripts/seed.ts   # données de démonstration
 │   └── src/
 │       ├── controllers/  # logique des routes (dont aiTaskController)
@@ -75,10 +77,8 @@ Les utilisateurs créent des projets, invitent des contributeurs, organisent leu
 │       ├── lib/          # prisma, llamaindex, prompt, aiTaskGeneration
 │       ├── utils/        # permissions, taskResolution (RAG), réponses
 │       └── index.ts
-└── frontend/             # application Next.js
+└── frontend/             # application Next.js (OpenNext → Cloudflare Workers)
 ```
-
-> Adapter l'arborescence si les deux projets sont dans des dépôts séparés.
 
 Flux de l'IA :
 
@@ -91,12 +91,47 @@ Prompt utilisateur
    → prévisualisation côté frontend → validation par l'utilisateur → création des tâches
 ```
 
+## Déploiement
+
+L'application est déployée sur trois services gratuits :
+
+| Service | Plateforme | URL |
+| --- | --- | --- |
+| Frontend | Cloudflare Workers | https://frontend.abricot-st.workers.dev |
+| Backend | Render (free tier) | https://abricot-backend-0zej.onrender.com |
+| Base de données | Neon (PostgreSQL) | gérée automatiquement |
+
+### Frontend (Cloudflare Workers)
+
+Le frontend utilise **OpenNext** pour déployer Next.js sur Cloudflare Workers.
+
+```bash
+cd frontend
+npm run deploy    # build + deploy automatique
+```
+
+> **Note** : le déploiement n'est pas automatique via Git. Il faut lancer `npm run deploy` manuellement après chaque modification.
+
+### Backend (Render)
+
+Le backend est déployé sur Render avec auto-deploy depuis GitHub.
+
+**Configuration Render :**
+- Build command : `npm ci --include=dev && npx prisma generate && npm run build`
+- Start command : `npm start`
+- Variables d'environnement : `DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production`
+
+### Base de données (Neon)
+
+PostgreSQL serverless avec connection pooling. La variable `DATABASE_URL` contient la chaîne de connexion (format : `postgresql://user:password@host/database?sslmode=require`).
+
 ## Démarrage rapide
 
 ### Prérequis
 
 - Node.js 20.9 ou supérieur
 - Une clé API [Mistral](https://console.mistral.ai/)
+- Un compte [Neon](https://neon.tech) (ou toute instance PostgreSQL)
 
 ### 1. Backend
 
@@ -105,7 +140,7 @@ cd backend
 npm install
 cp .env.example .env        # renseigner les variables (voir ci-dessous)
 npm run db:generate
-npm run db:migrate
+npm run db:push             # ou db:migrate pour les migrations
 npm run seed                # optionnel : données de démonstration
 npm run dev                 # http://localhost:8000
 ```
@@ -134,9 +169,9 @@ npm run dev                 # http://localhost:3000
 
 | Variable | Description |
 | --- | --- |
-| `DATABASE_URL` | Chemin de la base SQLite, ex. `file:./dev.db` |
+| `DATABASE_URL` | Chaîne de connexion PostgreSQL, ex. `postgresql://user:pass@host/db?sslmode=require` |
 | `MISTRAL_API_KEY` | Clé API Mistral, utilisée côté serveur uniquement, jamais exposée au navigateur |
-| `JWT_SECRET` | Secret de signature des tokens _(adapter au nom utilisé dans le code)_ |
+| `JWT_SECRET` | Secret de signature des tokens |
 | `PORT` | Port de l'API _(optionnel, 8000 par défaut)_ |
 | `NODE_ENV` | `development` ou `production` |
 
@@ -144,9 +179,9 @@ npm run dev                 # http://localhost:3000
 
 | Variable | Description |
 | --- | --- |
-| `NEXT_PUBLIC_API_URL` | URL de l'API, ex. `http://localhost:8000` _(adapter au nom utilisé dans le code)_ |
+| `NEXT_PUBLIC_API_URL` | URL de l'API, ex. `http://localhost:8000` ou `https://abricot-backend-0zej.onrender.com` |
 
-> Ne jamais committer les fichiers `.env`. En production, remplacer l'origine CORS autorisée (`https://votre-domaine.com`) dans `backend/src/index.ts`.
+> Ne jamais committer les fichiers `.env`. En production, le CORS est configuré dans `backend/src/index.ts` pour autoriser l'origine du frontend.
 
 ## Génération de tâches par IA (RAG)
 
@@ -190,7 +225,7 @@ Documentation complète et testable : `/api-docs`. Aperçu des routes :
 
 | Ressource | Routes |
 | --- | --- |
-| Authentification | `POST /auth/register`, `POST /auth/login`, `GET /auth/profile`, `PUT /auth/profile`, `PUT /auth/password` |
+| Authentification | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/profile`, `PUT /auth/profile`, `PUT /auth/password` |
 | Projets | `POST /projects`, `GET /projects`, `GET /projects/:id`, `PUT /projects/:id`, `DELETE /projects/:id` |
 | Contributeurs | `POST /projects/:id/contributors`, `DELETE /projects/:id/contributors/:userId` |
 | Tâches | `POST /projects/:id/tasks`, `GET /projects/:id/tasks`, `GET\|PUT\|DELETE /projects/:id/tasks/:taskId` |
@@ -199,7 +234,7 @@ Documentation complète et testable : `/api-docs`. Aperçu des routes :
 | Utilisateurs | `GET /users/search` |
 | IA | génération de tâches par projet (route exacte dans Swagger) |
 
-Toutes les routes, hors inscription, connexion et `/health`, nécessitent d'être authentifié.
+Toutes les routes, hors inscription, connexion, déconnexion et `/health`, nécessitent d'être authentifié.
 
 ## Scripts
 
@@ -220,8 +255,11 @@ Toutes les routes, hors inscription, connexion et `/health`, nécessitent d'êtr
 | Commande | Rôle |
 | --- | --- |
 | `npm run dev` | Serveur de développement Next.js |
-| `npm run build` / `npm start` | Build de production / lancement |
+| `npm run build` | Build de production |
+| `npm run start` | Lancement du build de production |
 | `npm run lint` | Analyse ESLint |
+| `npm run deploy` | Build et déploiement sur Cloudflare Workers |
+| `npm run preview` | Build et aperçu local du déploiement Cloudflare |
 
 ## Accessibilité et responsive
 
@@ -239,13 +277,14 @@ Toutes les routes, hors inscription, connexion et `/health`, nécessitent d'êtr
 | `tailwindcss`, `@tailwindcss/postcss` | Mise en page responsive par classes utilitaires, cohérence visuelle |
 | `typescript` | Typage statique, moins d'erreurs et meilleure lisibilité |
 | `eslint`, `eslint-config-next` | Qualité du code et règles d'accessibilité de base |
+| `@opennextjs/cloudflare` | Adaptateur pour déployer Next.js sur Cloudflare Workers |
 
 **Backend**
 
 | Librairie | Justification |
 | --- | --- |
 | `express`, `cors`, `helmet`, `morgan`, `cookie-parser` | Serveur HTTP, CORS, en-têtes de sécurité, journalisation, lecture des cookies d'authentification |
-| `@prisma/client`, `prisma` | ORM typé et migrations, compatible SQLite |
+| `@prisma/client`, `prisma` | ORM typé et migrations, compatible PostgreSQL |
 | `bcryptjs` | Hachage des mots de passe |
 | `jsonwebtoken` | Authentification par JWT |
 | `dotenv` | Chargement des variables d'environnement |
@@ -255,11 +294,18 @@ Toutes les routes, hors inscription, connexion et `/health`, nécessitent d'êtr
 | `swagger-jsdoc`, `swagger-ui-express` | Documentation interactive de l'API |
 | `typescript`, `ts-node`, `nodemon`, `@types/*` | Compilation, exécution et rechargement en développement |
 
+## Authentification et sécurité
+
+- **JWT dans des cookies HttpOnly** : le token n'est pas accessible au JavaScript (`document.cookie`), ce qui protège contre les attaques XSS.
+- **SameSite=None en production** : nécessaire car le frontend (`*.workers.dev`) et le backend (`*.onrender.com`) sont sur des domaines différents. Le flag `Secure` garantit que le cookie n'est transmis que en HTTPS.
+- **CORS configuré** : le backend n'accepte que les requêtes provenant de l'origine du frontend.
+- **Déconnexion** : le endpoint `POST /auth/logout` supprime le cookie côté serveur et redirige vers la page de connexion.
+
 ## Limites connues et pistes d'amélioration
 
 - **Index vectoriel en mémoire** : reconstruit à chaque requête IA (200 tâches maximum re-vectorisées). Piste : persister les embeddings via un `VectorStore` LlamaIndex et ne recalculer que les tâches modifiées.
 - **Pas de seuil de similarité** : les 8 tâches les plus proches sont toujours retournées. Piste : filtrer par score minimum.
 - **Timeout** : le délai de 15 s ne couvre que la génération, pas la vectorisation.
 - **Périmètre de l'indexation** : seules les 200 tâches les plus récentes, hors commentaires.
-- **Base SQLite** : adaptée au développement et aux petits volumes ; migrer vers PostgreSQL pour une mise en production.
 - **Tests automatisés** : non implémentés à ce jour.
+- **Pas de réinitialisation de mot de passe** : le lien « Mot de passe oublié » a été retiré car le backend n'expose pas d'endpoint pour l'envoi d'email de réinitialisation. Piste : implémenter `POST /auth/forgot-password` avec envoi d'email via un service comme Resend ou SendGrid.
