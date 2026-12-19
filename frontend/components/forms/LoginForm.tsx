@@ -105,15 +105,6 @@ export default function LoginForm() {
             </div>
           </form>
 
-          <div className="mt-4 text-center">
-            <Link
-              href="/forgot-password"
-              className="text-sm text-orange-400 underline underline-offset-3"
-            >
-              Mot de passe oublié?
-            </Link>
-          </div>
-
           <div className="text-sm text-center mt-48">
             Pas encore de compte ?
             <Link
