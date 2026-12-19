@@ -40,7 +40,7 @@ app.use(
   cors({
     origin:
       process.env.NODE_ENV === 'production'
-        ? ['https://votre-domaine.com']
+        ? ['https://frontend.abricot-st.workers.dev']
         : ['http://localhost:3000'],
     credentials: true,
   }),
