@@ -132,12 +132,12 @@ export default function ProfilePage() {
                   type="text"
                   placeholder={userData?.name ?? ''}
                   {...register('name', { validate: validateName })}
-                  className={`w-full border rounded p-3 text-sm bg-white ${errors.name ? 'border-red-500' : 'border-gray-300'}`}
+                  className={`w-full border rounded p-3 text-sm bg-white ${errors.name ? 'border-red-600' : 'border-gray-500'}`}
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? 'name-error' : undefined}
                 />
                 {errors.name && (
-                  <p id="name-error" className="text-red-500 text-xs mt-1" role="alert">
+                  <p id="name-error" className="text-red-600 text-xs mt-1" role="alert">
                     {errors.name.message}
                   </p>
                 )}
@@ -154,12 +154,12 @@ export default function ProfilePage() {
                   autoComplete="email"
                   placeholder={userData?.email ?? ''}
                   {...register('email', { validate: validateEmail })}
-                  className={`w-full border rounded p-3 text-sm bg-white ${errors.email ? 'border-red-500' : 'border-gray-300'}`}
+                  className={`w-full border rounded p-3 text-sm bg-white ${errors.email ? 'border-red-600' : 'border-gray-500'}`}
                   aria-invalid={!!errors.email}
                   aria-describedby={errors.email ? 'email-error' : undefined}
                 />
                 {errors.email && (
-                  <p id="email-error" className="text-red-500 text-xs mt-1" role="alert">
+                  <p id="email-error" className="text-red-600 text-xs mt-1" role="alert">
                     {errors.email.message}
                   </p>
                 )}
@@ -179,7 +179,7 @@ export default function ProfilePage() {
                     validate: (val) => !val || validatePassword(val),
                   })}
                   className={`w-full border rounded p-3 text-sm bg-white [text-security:disk] [-webkit-text-security:disk] placeholder:text-gray-400 placeholder:tracking-widest autofill:shadow-[inset_0_0_0_1000px_rgba(255,255,255,1)] ${
-                    errors.newPassword ? 'border-red-500' : 'border-gray-300'
+                    errors.newPassword ? 'border-red-600' : 'border-gray-500'
                   }`}
                   aria-invalid={!!errors.newPassword}
                   aria-describedby={errors.newPassword ? 'new-password-error' : undefined}
@@ -187,7 +187,7 @@ export default function ProfilePage() {
                 {errors.newPassword && (
                   <p
                     id="new-password-error"
-                    className="text-red-500 text-xs mt-1"
+                    className="text-red-600 text-xs mt-1"
                     role="alert"
                   >
                     {errors.newPassword.message}
@@ -213,7 +213,7 @@ export default function ProfilePage() {
                       ? 'Le mot de passe actuel est requis pour changer de mot de passe'
                       : false,
                   })}
-                  className={`w-full border rounded p-3 text-sm bg-white [text-security:disk] [-webkit-text-security:disk] placeholder:text-gray-400 placeholder:tracking-widest autofill:shadow-[inset_0_0_0_1000px_rgba(255,255,255,1)]  ${errors.currentPassword ? 'border-red-500' : 'border-gray-300'}`}
+                  className={`w-full border rounded p-3 text-sm bg-white [text-security:disk] [-webkit-text-security:disk] placeholder:text-gray-400 placeholder:tracking-widest autofill:shadow-[inset_0_0_0_1000px_rgba(255,255,255,1)]  ${errors.currentPassword ? 'border-red-600' : 'border-gray-500'}`}
                   aria-invalid={!!errors.currentPassword}
                   aria-describedby={
                     errors.currentPassword ? 'current-password-error' : undefined
@@ -222,7 +222,7 @@ export default function ProfilePage() {
                 {errors.currentPassword && (
                   <p
                     id="current-password-error"
-                    className="text-red-500 text-xs mt-1"
+                    className="text-red-600 text-xs mt-1"
                     role="alert"
                   >
                     {errors.currentPassword.message}
@@ -231,7 +231,7 @@ export default function ProfilePage() {
               </div>
 
               {submitError && (
-                <p className="text-red-500 text-sm mb-4" role="alert">
+                <p className="text-red-600 text-sm mb-4" role="alert">
                   {submitError}
                 </p>
               )}

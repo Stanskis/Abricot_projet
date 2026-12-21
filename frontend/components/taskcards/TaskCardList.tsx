@@ -12,7 +12,7 @@ export default function TaskCardList({ task }: { task: Task }) {
           <p className="text-sm text-gray-500">{task.description ?? 'Description'}</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2">
-          <div className="flex items-center text-xs text-gray-400 min-w-0">
+          <div className="flex items-center text-xs text-gray-600 min-w-0">
             <Image
               src="/svg/FolderIcon.svg"
               alt="Kanban"
@@ -22,8 +22,8 @@ export default function TaskCardList({ task }: { task: Task }) {
             />{' '}
             <span className="truncate">{task.project?.name ?? 'Nom du projet'}</span>
           </div>
-          <span className="text-gray-400 hidden sm:inline">|</span>
-          <div className="flex items-center text-xs text-gray-400">
+          <span className="text-gray-600 hidden sm:inline">|</span>
+          <div className="flex items-center text-xs text-gray-600">
             <Image
               src="/svg/CalendarIcon.svg"
               alt="Kanban"
@@ -33,8 +33,8 @@ export default function TaskCardList({ task }: { task: Task }) {
             />{' '}
             {task.dueDate ? new Date(task.dueDate).toLocaleDateString('fr-FR') : 'date'}
           </div>
-          <span className="text-gray-400 hidden sm:inline">|</span>
-          <div className="flex items-center text-xs text-gray-400">
+          <span className="text-gray-600 hidden sm:inline">|</span>
+          <div className="flex items-center text-xs text-gray-600">
             <Image
               src="/svg/CommentIcon.svg"
               alt="Kanban"

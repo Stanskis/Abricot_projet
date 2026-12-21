@@ -83,7 +83,7 @@ export default function CreateProjectModal({ onClose, onCreated }: Props) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 cursor-pointer text-gray-400 transition-colors hover:text-gray-600"
+          className="absolute top-5 right-5 cursor-pointer text-gray-600 transition-colors hover:text-gray-600"
         >
           ✕
         </button>
@@ -99,11 +99,11 @@ export default function CreateProjectModal({ onClose, onCreated }: Props) {
               {...register('title', {
                 required: 'Le titre est requis',
               })}
-              className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none transition-all focus:border-orange-400 focus:ring-1 focus:ring-orange-100"
+              className="w-full rounded-lg border border-gray-500 px-3 py-2.5 text-sm outline-none transition-all focus:border-orange-400 focus:ring-1 focus:ring-orange-100"
             />
 
             {errors.title && (
-              <p className="mt-1 text-xs text-red-500">{errors.title.message}</p>
+              <p className="mt-1 text-xs text-red-600">{errors.title.message}</p>
             )}
           </div>
 
@@ -115,11 +115,11 @@ export default function CreateProjectModal({ onClose, onCreated }: Props) {
               {...register('description', {
                 required: 'La description est requise',
               })}
-              className="w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none transition-all focus:border-orange-400 focus:ring-1 focus:ring-orange-100"
+              className="w-full rounded-lg border border-gray-500 px-3 py-2.5 text-sm outline-none transition-all focus:border-orange-400 focus:ring-1 focus:ring-orange-100"
             />
 
             {errors.description && (
-              <p className="mt-1 text-xs text-red-500">{errors.description.message}</p>
+              <p className="mt-1 text-xs text-red-600">{errors.description.message}</p>
             )}
           </div>
 
@@ -128,10 +128,10 @@ export default function CreateProjectModal({ onClose, onCreated }: Props) {
 
             <div className="relative">
               <div
-                className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-gray-200 px-3 py-2.5 text-sm"
+                className="flex w-full cursor-pointer items-center justify-between rounded-lg border border-gray-500 px-3 py-2.5 text-sm"
                 onClick={() => setDropdownOpen((prev) => !prev)}
               >
-                <span className="text-gray-400">
+                <span className="text-gray-600">
                   {selectedUsers.length
                     ? selectedUsers.map((u) => u.name ?? u.email).join(', ')
                     : 'Choisir un ou plusieurs collaborateurs'}
@@ -150,7 +150,7 @@ export default function CreateProjectModal({ onClose, onCreated }: Props) {
               </div>
 
               {dropdownOpen && (
-                <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 bg-white shadow-lg">
+                <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-500 bg-white shadow-lg">
                   <div className="border-b border-gray-100 p-2">
                     <input
                       type="text"
@@ -182,7 +182,7 @@ export default function CreateProjectModal({ onClose, onCreated }: Props) {
                     ))}
 
                     {searchQuery.length >= 2 && filteredResults.length === 0 && (
-                      <p className="py-3 text-center text-xs text-gray-400">
+                      <p className="py-3 text-center text-xs text-gray-600">
                         Aucun résultat
                       </p>
                     )}
@@ -192,7 +192,7 @@ export default function CreateProjectModal({ onClose, onCreated }: Props) {
             </div>
           </div>
 
-          {apiError && <p className="text-xs text-red-500">{apiError}</p>}
+          {apiError && <p className="text-xs text-red-600">{apiError}</p>}
 
           <button
             type="submit"

@@ -21,7 +21,7 @@ export default function TaskCardKanban({ task }: { task: Task }) {
           {statusLabelMap[task.status] ?? task.status}
         </span>
       </div>
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-gray-400 font-medium">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-gray-600 font-medium">
         <div className="flex items-center min-w-0 max-w-full">
           <Image
             src="/svg/FolderIcon.svg"
@@ -32,7 +32,7 @@ export default function TaskCardKanban({ task }: { task: Task }) {
           />{' '}
           <span className="truncate">{task.project?.name ?? 'Nom du projet'}</span>
         </div>
-        <span className="text-gray-400 hidden sm:inline">|</span>
+        <span className="text-gray-600 hidden sm:inline">|</span>
         <div className="flex items-center shrink-0">
           <Image
             src="/svg/CalendarIcon.svg"
@@ -43,7 +43,7 @@ export default function TaskCardKanban({ task }: { task: Task }) {
           />{' '}
           {task.dueDate ? new Date(task.dueDate).toLocaleDateString('fr-FR') : 'date'}
         </div>
-        <span className="text-gray-400 hidden sm:inline">|</span>
+        <span className="text-gray-600 hidden sm:inline">|</span>
         <div className="flex items-center shrink-0">
           <Image
             src="/svg/CommentIcon.svg"

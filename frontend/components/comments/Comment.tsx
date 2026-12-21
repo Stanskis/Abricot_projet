@@ -59,12 +59,12 @@ export default function Comment({
           comments.map((comment) => (
             <div key={comment.id} className="text-xs text-gray-600 break-words">
               <span className="font-medium">{comment.author?.name ?? 'Utilisateur'}</span>
-              <span className="text-gray-400 mx-1">·</span>
+              <span className="text-gray-600 mx-1">·</span>
               {comment.content}
             </div>
           ))
         ) : (
-          <p className="text-xs text-gray-400">Aucun commentaire</p>
+          <p className="text-xs text-gray-600">Aucun commentaire</p>
         )}
       </div>
 
@@ -82,7 +82,7 @@ export default function Comment({
           onKeyDown={handleKeyDown}
           placeholder="Écrire un commentaire…"
           disabled={loading}
-          className="w-full resize-none text-xs text-gray-700 bg-white border border-gray-200 rounded-lg px-3 py-2 outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-100 transition-all placeholder:text-gray-400 leading-relaxed overflow-hidden disabled:opacity-50"
+          className="w-full resize-none text-xs text-gray-700 bg-white border border-gray-500 rounded-lg px-3 py-2 outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-100 transition-all placeholder:text-gray-600 leading-relaxed overflow-hidden disabled:opacity-50"
         />
         {draft.trim() && (
           <div className="flex items-center justify-between mt-1.5">

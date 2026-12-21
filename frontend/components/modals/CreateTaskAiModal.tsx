@@ -132,7 +132,7 @@ export default function CreateTaskAiModal({
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors text-lg leading-none cursor-pointer"
+            className="text-gray-600 hover:text-gray-600 transition-colors text-lg leading-none cursor-pointer"
           >
             ✕
           </button>
@@ -193,7 +193,7 @@ export default function CreateTaskAiModal({
               {pendingTasks.map((task, i) => (
                 <div
                   key={i}
-                  className="bg-white border border-gray-200 rounded-xl p-3 flex flex-col gap-1.5"
+                  className="bg-white border border-gray-500 rounded-xl p-3 flex flex-col gap-1.5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-semibold text-gray-900">
@@ -211,12 +211,12 @@ export default function CreateTaskAiModal({
                     </p>
                   )}
                   {task.dueDate && (
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-600">
                       Échéance : {new Date(task.dueDate).toLocaleDateString('fr-FR')}
                     </p>
                   )}
                   {task.assignees && task.assignees.length > 0 && (
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-600">
                       Assigné à : {task.assignees.map((a) => a.name).join(', ')}
                     </p>
                   )}
@@ -245,14 +245,14 @@ export default function CreateTaskAiModal({
 
         {/* Input */}
         <div className="px-4 pb-4 pt-2 flex-shrink-0 border-t border-gray-50">
-          <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 py-2 focus-within:border-orange-400 focus-within:ring-2 focus-within:ring-orange-50 transition-all">
+          <div className="flex items-center gap-2 bg-gray-50 border border-gray-500 rounded-full px-4 py-2 focus-within:border-orange-400 focus-within:ring-2 focus-within:ring-orange-50 transition-all">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
               placeholder="Décrivez les tâches que vous souhaitez ajouter..."
-              className="flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400"
+              className="flex-1 bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-600"
             />
             <button
               onClick={sendMessage}

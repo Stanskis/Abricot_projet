@@ -43,7 +43,7 @@ export default function ProjetCard({ task }: { task: Task }) {
           </div>
           <div className="relative shrink-0" ref={menuRef}>
             <button
-              className="text-gray-400 hover:text-gray-600 transition-colors flex-shrink-0 cursor-pointer"
+              className="text-gray-600 hover:text-gray-600 transition-colors flex-shrink-0 cursor-pointer"
               onClick={() => setEditOpen((prev) => !prev)}
             >
               <Image src="/svg/MoreIcon.svg" alt="More" width={40} height={40} />
@@ -54,7 +54,7 @@ export default function ProjetCard({ task }: { task: Task }) {
                 <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
                   Modifier
                 </button>
-                <button className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50 transition-colors">
+                <button className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
                   Supprimer
                 </button>
               </div>
@@ -64,12 +64,12 @@ export default function ProjetCard({ task }: { task: Task }) {
 
         {/* Description */}
         {task.description && (
-          <p className="text-xs text-gray-400 break-words">{task.description}</p>
+          <p className="text-xs text-gray-600 break-words">{task.description}</p>
         )}
 
         {/* Échéance */}
         <div className="flex items-center gap-1.5 mt-3">
-          <span className="text-xs text-gray-400">Échéance :</span>
+          <span className="text-xs text-gray-600">Échéance :</span>
           <span className="inline-flex items-center gap-1 text-xs text-gray-600">
             <svg
               width="12"
@@ -96,11 +96,11 @@ export default function ProjetCard({ task }: { task: Task }) {
         {/* Assignees */}
         {task.assignees && task.assignees.length > 0 && (
           <div className="flex items-center gap-2 mt-3 flex-wrap">
-            <span className="text-xs text-gray-400">Assigné à :</span>
+            <span className="text-xs text-gray-600">Assigné à :</span>
             {task.assignees.map((a) => (
               <span
                 key={a.user.id}
-                className="inline-flex items-center gap-1.5 text-xs bg-gray-50 text-gray-600 border border-gray-200 rounded-full px-2 py-0.5"
+                className="inline-flex items-center gap-1.5 text-xs bg-gray-50 text-gray-600 border border-gray-500 rounded-full px-2 py-0.5"
               >
                 <span className="w-4 h-4 rounded-full bg-indigo-500 inline-flex items-center justify-center text-white text-[8px] font-bold shrink-0">
                   {getInitials(a.user.name)}

@@ -48,7 +48,7 @@ export default function SignupForm() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-3xl font-bold text-orange-600 mb-8">Inscription</h1>
+          <h1 className="text-3xl font-bold text-orange-700 mb-8">Inscription</h1>
 
           {/* Form */}
           <form
@@ -62,13 +62,16 @@ export default function SignupForm() {
               <input
                 id="email"
                 type="email"
+                autoComplete="email"
+                aria-invalid={!!errors.email}
+                aria-describedby={errors.email ? 'email-error' : undefined}
                 {...register('email', { validate: validateEmail })}
-                className={`w-full border rounded border-gray-300 p-2 text-sm bg-white ${
-                  errors.email ? 'border-red-500' : 'border-gray-300'
+                className={`w-full border rounded p-2 text-sm bg-white ${
+                  errors.email ? 'border-red-600' : 'border-gray-500'
                 }`}
               />
               {errors.email && (
-                <p className="text-red-500 text-xs mt-1">{errors.email.message}</p>
+                <p id="email-error" className="text-red-600 text-xs mt-1" role="alert">{errors.email.message}</p>
               )}
             </div>
 
@@ -79,17 +82,22 @@ export default function SignupForm() {
               <input
                 id="password"
                 type="password"
+                autoComplete="new-password"
+                aria-invalid={!!errors.password}
+                aria-describedby={errors.password ? 'password-error' : undefined}
                 {...register('password', { validate: validatePassword })}
-                className={`w-full border rounded border-gray-300 p-2 text-sm bg-white ${
-                  errors.password ? 'border-red-500' : 'border-gray-300'
+                className={`w-full border rounded p-2 text-sm bg-white ${
+                  errors.password ? 'border-red-600' : 'border-gray-500'
                 }`}
               />
               {errors.password && (
-                <p className="text-red-500 text-xs mt-1">{errors.password.message}</p>
+                <p id="password-error" className="text-red-600 text-xs mt-1" role="alert">{errors.password.message}</p>
               )}
             </div>
 
-            {error && <p className="text-red-500 text-sm">{error}</p>}
+            <div aria-live="polite" role="alert">
+              {error && <p className="text-red-600 text-sm">{error}</p>}
+            </div>
 
             <div className="flex justify-center">
               <button
@@ -106,7 +114,7 @@ export default function SignupForm() {
             Déjà inscrit ?
             <Link
               href="/auth/login"
-              className="ps-2 text-orange-400 underline underline-offset-3"
+              className="ps-2 text-orange-700 underline underline-offset-3"
             >
               Se connecter
             </Link>

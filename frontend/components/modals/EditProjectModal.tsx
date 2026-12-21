@@ -97,7 +97,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
       <div className="bg-white rounded-2xl shadow-xl w-full md:max-w-md min-h-[400px] mx-4 p-8 relative">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 text-gray-600 hover:text-gray-600 transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -112,7 +112,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-100 transition-all"
+              className="w-full border border-gray-500 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-100 transition-all"
             />
           </div>
 
@@ -122,7 +122,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-100 transition-all"
+              className="w-full border border-gray-500 rounded-lg px-3 py-2.5 text-sm outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-100 transition-all"
             />
           </div>
 
@@ -136,7 +136,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
                 {members.map((member) => (
                   <span
                     key={member.user.id}
-                    className="inline-flex items-center gap-1.5 text-xs bg-gray-50 text-gray-600 border border-gray-200 rounded-full pl-1.5 pr-2 py-1"
+                    className="inline-flex items-center gap-1.5 text-xs bg-gray-50 text-gray-600 border border-gray-500 rounded-full pl-1.5 pr-2 py-1"
                   >
                     <span className="w-5 h-5 rounded-full bg-indigo-500 inline-flex items-center justify-center text-white text-[9px] font-bold">
                       {getInitials(member.user.name)}
@@ -145,7 +145,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
                     <button
                       onClick={() => handleRemoveMember(member)}
                       disabled={memberLoading === member.user.id}
-                      className="ml-0.5 text-gray-400 hover:text-red-500 transition-colors cursor-pointer"
+                      className="ml-0.5 text-gray-600 hover:text-red-600 transition-colors cursor-pointer"
                     >
                       ✕
                     </button>
@@ -157,10 +157,10 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
             {/* Dropdown ajout */}
             <div className="relative">
               <div
-                className="w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm flex items-center justify-between cursor-pointer"
+                className="w-full border border-gray-500 rounded-lg px-3 py-2.5 text-sm flex items-center justify-between cursor-pointer"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
               >
-                <span className="text-gray-400">Ajouter un collaborateur</span>
+                <span className="text-gray-600">Ajouter un collaborateur</span>
                 <svg
                   width="12"
                   height="12"
@@ -174,7 +174,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
               </div>
 
               {dropdownOpen && (
-                <div className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-150">
+                <div className="absolute z-10 w-full mt-1 bg-white border border-gray-500 rounded-lg shadow-lg z-150">
                   <div className="p-2 border-b border-gray-100">
                     <input
                       type="text"
@@ -200,12 +200,12 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
                       </button>
                     ))}
                     {searchQuery.length >= 2 && filteredResults.length === 0 && (
-                      <p className="text-xs text-gray-400 text-center py-3">
+                      <p className="text-xs text-gray-600 text-center py-3">
                         Aucun résultat
                       </p>
                     )}
                     {searchQuery.length < 2 && (
-                      <p className="text-xs text-gray-400 text-center py-3">
+                      <p className="text-xs text-gray-600 text-center py-3">
                         Tapez au moins 2 caractères...
                       </p>
                     )}
@@ -215,7 +215,7 @@ export default function EditProjectModal({ project, onClose, onUpdated }: Props)
             </div>
           </div>
 
-          {error && <p className="text-red-500 text-xs">{error}</p>}
+          {error && <p className="text-red-600 text-xs">{error}</p>}
 
           <button
             onClick={handleSubmit}

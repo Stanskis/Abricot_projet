@@ -73,7 +73,7 @@ export default function Header() {
           </div>
 
           {/* Center: Navigation Pill (desktop) */}
-          <nav className="hidden md:flex p-2 rounded-xl items-center absolute left-1/2 -translate-x-1/2">
+          <nav aria-label="Navigation principale" className="hidden md:flex p-2 rounded-xl items-center absolute left-1/2 -translate-x-1/2">
             {navItems.map((item, idx) => {
               const isActive =
                 pathname === item.href || pathname.startsWith(item.href + '/');
@@ -84,7 +84,7 @@ export default function Header() {
                   className={`flex items-center w-44 justify-center gap-2 px-6 py-5 text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap ${
                     isActive
                       ? 'bg-black text-white shadow-sm'
-                      : 'text-orange-500 hover:text-orange-600'
+                      : 'text-orange-700 hover:text-orange-800'
                   }`}
                 >
                   <Image
@@ -152,7 +152,7 @@ export default function Header() {
 
         {/* Mobile Navigation - Burger Menu  */}
         {mobileMenuOpen && (
-          <nav className="md:hidden flex flex-col gap-1 pb-4 bg-gray-100 rounded-lg">
+          <nav aria-label="Navigation mobile" className="md:hidden flex flex-col gap-1 pb-4 bg-gray-100 rounded-lg">
             {navItems.map((item, idx) => {
               const isActive =
                 pathname === item.href || pathname.startsWith(item.href + '/');
@@ -163,7 +163,7 @@ export default function Header() {
                   className={`flex items-center gap-2 px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 ${
                     isActive
                       ? 'bg-black text-white shadow-sm'
-                      : 'text-orange-500 hover:bg-orange-50'
+                      : 'text-orange-700 hover:bg-orange-50'
                   }`}
                 >
                   <Image

@@ -57,7 +57,7 @@ export default function DashboardClient() {
     );
   if (error)
     return (
-      <div className="p-8 text-red-500 text-center" role="alert">
+      <div className="p-8 text-red-600 text-center" role="alert">
         Erreur: {error}
       </div>
     );
@@ -101,8 +101,8 @@ export default function DashboardClient() {
               aria-pressed={view === 'list'}
               className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all cursor-pointer ${
                 view === 'list'
-                  ? 'bg-orange-200 text-orange-500'
-                  : 'text-orange-500 bg-white hover:text-black'
+                  ? 'bg-orange-200 text-orange-800'
+                  : 'text-orange-700 bg-white hover:text-black'
               }`}
             >
               <Image
@@ -120,8 +120,8 @@ export default function DashboardClient() {
               aria-pressed={view === 'kanban'}
               className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all cursor-pointer ${
                 view === 'kanban'
-                  ? 'bg-orange-200 text-orange-500'
-                  : 'text-orange-500 bg-white hover:text-black'
+                  ? 'bg-orange-200 text-orange-800'
+                  : 'text-orange-700 bg-white hover:text-black'
               }`}
             >
               <Image
@@ -157,7 +157,7 @@ export default function DashboardClient() {
                   alt=""
                   width={15}
                   height={15}
-                  className="mr-3 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="mr-3 absolute right-3 top-1/2 -translate-y-1/2 text-gray-600"
                 />
               </div>
             </div>
@@ -185,7 +185,7 @@ export default function DashboardClient() {
                       <TaskCardKanban key={task.id} task={task} />
                     ))}
                     {filtered.length === 0 && (
-                      <p className="text-sm text-gray-400 text-center py-4">
+                      <p className="text-sm text-gray-600 text-center py-4">
                         Aucune tâche
                       </p>
                     )}

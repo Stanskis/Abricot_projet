@@ -24,7 +24,7 @@ export default function ProjetsList() {
   }, []);
 
   if (loading) return <div className="p-8 text-center">Chargement...</div>;
-  if (error) return <div className="p-8 text-red-500 text-center">Erreur: {error}</div>;
+  if (error) return <div className="p-8 text-red-600 text-center" role="alert">Erreur: {error}</div>;
 
   return (
     <>
@@ -86,7 +86,7 @@ export default function ProjetsList() {
                           key={m.id}
                           className={`text-xs font-bold px-2 py-1 rounded-md truncate max-w-[160px] ${
                             m.isOwner
-                              ? 'bg-orange-50 text-orange-500'
+                              ? 'bg-orange-50 text-orange-800'
                               : 'bg-gray-100 text-gray-700'
                           }`}
                         >

@@ -57,7 +57,7 @@ export default function Projet() {
     );
   if (error)
     return (
-      <div className="p-8 text-red-500 text-center" role="alert">
+      <div className="p-8 text-red-600 text-center" role="alert">
         Erreur: {error}
       </div>
     );
@@ -74,7 +74,7 @@ export default function Projet() {
           <div className="hidden sm:flex sm:flex-col gap-4 sm:w-12">
             <button
               onClick={() => router.back()}
-              className="text-gray-400 hover:text-gray-600 cursor-pointer flex-shrink-0"
+              className="text-gray-600 hover:text-gray-600 cursor-pointer flex-shrink-0"
               aria-label="Retour à la page précédente"
             >
               <Image src="/svg/BackButton.svg" alt="" width={50} height={50} />
@@ -90,7 +90,7 @@ export default function Projet() {
                   </h1>
                   <button
                     onClick={() => setShowEdit(true)}
-                    className="text-xs text-orange-500 underline underline-offset-2 hover:text-orange-600 cursor-pointer"
+                    className="text-xs text-orange-700 underline underline-offset-2 hover:text-orange-800 cursor-pointer"
                     aria-label="Modifier le nom du projet"
                   >
                     Modifier
@@ -103,7 +103,7 @@ export default function Projet() {
                     />
                   )}
                 </div>
-                <p className="text-gray-400 mt-1 text-sm">{project.description ?? '—'}</p>
+                <p className="text-gray-600 mt-1 text-sm">{project.description ?? '—'}</p>
               </div>
               <div className="flex items-center gap-2 flex-wrap md:flex-nowrap">
                 <CreateTaskButton project={project} onCreated={reloadProject} />
@@ -122,7 +122,7 @@ export default function Projet() {
               </div>
               <div className="flex items-center flex-wrap">
                 {/* Owner */}
-                <span className="inline-flex items-center gap-1 text-xs text-orange-600 px-2.5 py-1 font-medium">
+                <span className="inline-flex items-center gap-1 text-xs text-orange-700 px-2.5 py-1 font-medium">
                   <span className="w-6 h-6 rounded-full bg-user-icon inline-flex items-center justify-center text-black text-[10px] font-medium shrink-0">
                     {getInitials(project.owner.name)}
                   </span>
@@ -153,7 +153,7 @@ export default function Projet() {
               <div className="px-10 py-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-wrap">
                 <div>
                   <h2 className="text-sm font-semibold text-gray-800">Tâches</h2>
-                  <p className="text-xs text-gray-400 mt-0.5">Par ordre de priorité</p>
+                  <p className="text-xs text-gray-600 mt-0.5">Par ordre de priorité</p>
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
                   {/* View toggle */}
@@ -169,8 +169,8 @@ export default function Projet() {
                       aria-pressed={view === 'list'}
                       className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all cursor-pointer ${
                         view === 'list'
-                          ? 'bg-user-icon text-orange-500'
-                          : 'text-orange-500 bg-white hover:text-black'
+                          ? 'bg-user-icon text-orange-800'
+                          : 'text-orange-700 bg-white hover:text-black'
                       }`}
                     >
                       <Image
@@ -190,8 +190,8 @@ export default function Projet() {
                       aria-pressed={view === 'calendar'}
                       className={`flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-all cursor-pointer ${
                         view === 'calendar'
-                          ? 'bg-user-icon text-orange-500'
-                          : 'text-orange-500 bg-white hover:text-black'
+                          ? 'bg-user-icon text-orange-800'
+                          : 'text-orange-700 bg-white hover:text-black'
                       }`}
                     >
                       <Image
@@ -238,7 +238,7 @@ export default function Projet() {
                       alt=""
                       width={15}
                       height={15}
-                      className="mr-3 absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                      className="mr-3 absolute right-3 top-1/2 -translate-y-1/2 text-gray-600"
                     />
                   </div>
                 </div>
@@ -247,13 +247,13 @@ export default function Projet() {
               {/* Task list */}
               <div className="px-8 s:px-0 py-6 s:py-0 space-y-3">
                 {view === 'calendar' ? (
-                  <div className="text-center py-10 text-gray-400 text-sm" role="status">
+                  <div className="text-center py-10 text-gray-600 text-sm" role="status">
                     Calendrier bientôt disponible
                   </div>
                 ) : filteredTasks.length > 0 ? (
                   filteredTasks.map((task) => <ProjetCard key={task.id} task={task} />)
                 ) : (
-                  <div className="text-center py-10 text-gray-400 text-sm">
+                  <div className="text-center py-10 text-gray-600 text-sm">
                     Aucune tâche trouvée
                   </div>
                 )}
